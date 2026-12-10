@@ -32,17 +32,17 @@ export default function ConfessionForm() {
     const trimmed = message.trim()
     if (!trimmed) {
       setStatus('error')
-      setError('Please write a message before sending.')
+      setError('Tuliskan pesan terlebih dahulu sebelum mengirim.')
       return
     }
     if (trimmed.length > appConfig.maxMessageLength) {
       setStatus('error')
-      setError('Your message must be 1,000 characters or fewer.')
+      setError('Pesan maksimal 1.000 karakter.')
       return
     }
     if (!isSupabaseConfigured || !supabase) {
       setStatus('error')
-      setError('Messaging is unavailable until Supabase is configured.')
+      setError('Layanan pesan belum tersedia karena konfigurasi Supabase belum aktif.')
       return
     }
 
@@ -52,7 +52,7 @@ export default function ConfessionForm() {
     try {
       const metadata = detectDevice()
       const honeypot = (document.querySelector('[name="website"]') as HTMLInputElement)?.value
-      if (honeypot) throw new Error('Unable to send message.')
+      if (honeypot) throw new Error('Pesan tidak dapat dikirim.')
       const { error: insertError } = await supabase.from('messages').insert({
         message: `[${category}] ${trimmed}`,
         ...metadata,
@@ -66,30 +66,40 @@ export default function ConfessionForm() {
       window.setTimeout(() => { cooldownRef.current = false }, appConfig.submitCooldownMs)
     } catch {
       setStatus('error')
-      setError('Your message could not be delivered. Please check your connection and try again.')
+      setError('Pesan gagal terkirim. Periksa koneksi Anda lalu coba lagi.')
     } finally {
       sendingRef.current = false
     }
   }
 
+  const activeIndex = categories.indexOf(category)
+
   return (
     <motion.section
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.65, delay: 0.12 }}
-      className="glass-card w-full max-w-[680px]"
-      aria-label="Anonymous message form"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="glass-card w-full"
+      aria-label="Formulir pesan anonim"
       id="confession-form"
     >
       <form onSubmit={submit} noValidate>
         <div className="form-heading">
           <div>
             <p className="form-kicker">SARAN • KRITIK • CERITA</p>
-            <h2>Let it out.</h2>
+            <h3>Tulis pesanmu.</h3>
           </div>
-          <span className="form-seal"><LockKeyhole size={16} /></span>
+          <span className="form-seal" aria-hidden="true"><LockKeyhole size={16} /></span>
         </div>
-        <div className="feedback-category" role="radiogroup" aria-label="Kategori pesan">
+
+        <div
+          className="feedback-category segmented-control"
+          role="radiogroup"
+          aria-label="Kategori pesan"
+          style={{ '--seg-index': activeIndex, '--seg-count': categories.length } as React.CSSProperties}
+        >
+          <span className="segmented-thumb" aria-hidden="true" />
           {categories.map((option) => (
             <button
               type="button"
@@ -114,6 +124,7 @@ export default function ConfessionForm() {
             </button>
           ))}
         </div>
+
         <div className="relative">
           <textarea
             value={message}
@@ -122,7 +133,7 @@ export default function ConfessionForm() {
             placeholder={placeholders[category]}
             className="message-input"
             disabled={status === 'sending'}
-            aria-label="Your anonymous message"
+            aria-label="Pesan anonim"
             aria-describedby="message-count"
           />
           <input name="website" tabIndex={-1} autoComplete="off" className="honeypot" aria-hidden="true" />
@@ -137,30 +148,28 @@ export default function ConfessionForm() {
         {status === 'success' && (
           <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="success-message" role="status">
             <span className="success-icon"><Check size={15} /></span>
-            Your message has been delivered. Thank you for sharing.
+            Pesan berhasil terkirim. Terima kasih sudah berbagi.
           </motion.div>
         )}
         {status === 'error' && (
           <p className="error-message" role="alert">{error}</p>
         )}
 
-        <motion.button
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.98 }}
+        <button
           type="submit"
           disabled={status === 'sending' || !message.trim()}
           className="send-button"
         >
           {status === 'sending' ? (
-            <><LoaderCircle className="animate-spin" size={18} /> Sending...</>
+            <><LoaderCircle className="animate-spin" size={18} /> Mengirim...</>
           ) : (
-            <>Send Message <ArrowUpRight size={18} /></>
+            <>Kirim pesan <ArrowUpRight size={18} /></>
           )}
-        </motion.button>
+        </button>
       </form>
       <div className="privacy-note">
-        <ShieldCheck size={15} />
-        <span>Your identity stays private. Basic device details help us protect and manage messages.</span>
+        <ShieldCheck size={16} aria-hidden="true" />
+        <span>Identitas Anda tetap rahasia. Informasi perangkat dasar hanya dipakai untuk menjaga keamanan layanan.</span>
       </div>
     </motion.section>
   )

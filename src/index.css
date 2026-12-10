@@ -713,6 +713,7 @@ a { color: inherit; }
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+}
 
   /* Portfolio V3 */
   :root,
@@ -1396,7 +1397,6 @@ a { color: inherit; }
     [data-parallax] { transform:none!important; }
     .orbit-ring-outer,.orbit-ring-outer g,.hero-scroll svg { animation:none!important; }
   }
-}
 
 .gallery-nav-link {
   display: inline-flex;

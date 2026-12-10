@@ -6,10 +6,10 @@ import {
   useState,
   type PropsWithChildren,
 } from 'react'
-import type { AudioEntry, ExperienceContextValue, Theme } from './experience-context'
+import type { AudioEntry, ExperienceContextValue, Theme, ThemeToggleEvent } from './experience-context'
 import { ExperienceContext } from './experience-context'
 
-const audioPlaybackError = 'Music could not be loaded. Check that the MP3 is available, then try again.'
+const audioPlaybackError = 'Musik tidak dapat dimuat. Pastikan berkas audio tersedia, lalu coba lagi.'
 
 function readStorage(key: string) {
   try {
@@ -47,7 +47,7 @@ export function ExperienceProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-    if (themeColor) themeColor.content = theme === 'dark' ? '#07090f' : '#f4f6fb'
+    if (themeColor) themeColor.content = theme === 'dark' ? '#080c16' : '#f4f6fb'
     try {
       window.localStorage.setItem('whisper-theme', theme)
     } catch (error) {
@@ -67,8 +67,38 @@ export function ExperienceProvider({ children }: PropsWithChildren) {
     }
   }, [isMuted, volume])
 
-  const toggleTheme = useCallback(() => {
-    const update = () => setTheme((current) => current === 'dark' ? 'light' : 'dark')
+  const toggleTheme = useCallback((event?: ThemeToggleEvent) => {
+    let originX = window.innerWidth - 48
+    let originY = 36
+
+    if (event?.clientX && event?.clientY) {
+      originX = event.clientX
+      originY = event.clientY
+    } else if (event?.currentTarget) {
+      const rect = event.currentTarget.getBoundingClientRect()
+      originX = rect.left + rect.width / 2
+      originY = rect.top + rect.height / 2
+    } else {
+      const button = document.querySelector<HTMLElement>('.theme-toggle')
+      if (button) {
+        const rect = button.getBoundingClientRect()
+        if (rect.width > 0) {
+          originX = rect.left + rect.width / 2
+          originY = rect.top + rect.height / 2
+        }
+      }
+    }
+
+    const endRadius = Math.hypot(
+      Math.max(originX, window.innerWidth - originX),
+      Math.max(originY, window.innerHeight - originY),
+    )
+
+    document.documentElement.style.setProperty('--vt-x', `${originX.toFixed(1)}px`)
+    document.documentElement.style.setProperty('--vt-y', `${originY.toFixed(1)}px`)
+    document.documentElement.style.setProperty('--vt-r', `${endRadius.toFixed(1)}px`)
+
+    const update = () => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
     const viewDocument = document as Document & {
       startViewTransition?: (callback: () => void) => { ready: Promise<void> }
     }
@@ -131,33 +161,36 @@ export function ExperienceProvider({ children }: PropsWithChildren) {
     setVolumeState(Math.min(1, Math.max(0, nextVolume)))
   }, [])
 
-  const value = useMemo<ExperienceContextValue>(() => ({
-    theme,
-    toggleTheme,
-    audioEntry,
-    enterWithSound,
-    enterSilently,
-    isPlaying,
-    isMuted,
-    volume,
-    audioError,
-    togglePlayback,
-    toggleMute,
-    setVolume,
-  }), [
-    theme,
-    toggleTheme,
-    audioEntry,
-    enterWithSound,
-    enterSilently,
-    isPlaying,
-    isMuted,
-    volume,
-    audioError,
-    togglePlayback,
-    toggleMute,
-    setVolume,
-  ])
+  const value = useMemo<ExperienceContextValue>(
+    () => ({
+      theme,
+      toggleTheme,
+      audioEntry,
+      enterWithSound,
+      enterSilently,
+      isPlaying,
+      isMuted,
+      volume,
+      audioError,
+      togglePlayback,
+      toggleMute,
+      setVolume,
+    }),
+    [
+      theme,
+      toggleTheme,
+      audioEntry,
+      enterWithSound,
+      enterSilently,
+      isPlaying,
+      isMuted,
+      volume,
+      audioError,
+      togglePlayback,
+      toggleMute,
+      setVolume,
+    ],
+  )
 
   return (
     <ExperienceContext.Provider value={value}>

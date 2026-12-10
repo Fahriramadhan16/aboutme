@@ -3,9 +3,15 @@ import { createContext } from 'react'
 export type Theme = 'dark' | 'light'
 export type AudioEntry = 'sound' | 'silent' | null
 
+export type ThemeToggleEvent = {
+  clientX?: number
+  clientY?: number
+  currentTarget?: HTMLElement | null
+}
+
 export type ExperienceContextValue = {
   theme: Theme
-  toggleTheme: () => void
+  toggleTheme: (event?: ThemeToggleEvent) => void
   audioEntry: AudioEntry
   enterWithSound: () => Promise<void>
   enterSilently: () => void

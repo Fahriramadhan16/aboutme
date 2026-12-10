@@ -82,10 +82,11 @@ for (const theme of themes) {
     for (const svg of metrics.svgs) {
       const isTechnology = svg.className.includes('technology-svg-icon')
       const isOrbit = svg.className.includes('orbit-ring')
+      const isArtwork = svg.className.includes('about-artwork-svg') || svg.className.includes('project-wireframe-svg')
       if (isTechnology && (svg.width > 64 || svg.height > 64)) {
         failures.push(`${theme}/${width}: technology SVG too large ${svg.width}x${svg.height}`)
       }
-      if (!isOrbit && svg.width > 160 && !svg.className.includes('orbit')) {
+      if (!isOrbit && !isArtwork && svg.width > 160 && !svg.className.includes('orbit')) {
         failures.push(`${theme}/${width}: non-orbit SVG too large ${svg.width}x${svg.height}`)
       }
     }

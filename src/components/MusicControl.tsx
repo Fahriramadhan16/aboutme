@@ -14,26 +14,36 @@ export default function MusicControl() {
 
   return (
     <details className="music-control">
-      <summary aria-label="Ambient music controls" title="Ambient music controls">
-        <AudioLines size={17} />
+      <summary aria-label="Kontrol musik latar" title="Kontrol musik latar">
+        <AudioLines size={16} />
         <span className={`equalizer ${isPlaying ? 'is-playing' : ''}`} aria-hidden="true">
           <i /><i /><i />
         </span>
       </summary>
       <div className="music-popover">
         <div className="music-title">
-          <span>Quiet soundtrack</span>
-          <span>{isPlaying ? 'Playing' : 'Paused'}</span>
+          <span>Musik latar</span>
+          <span>{isPlaying ? 'Diputar' : 'Dijeda'}</span>
         </div>
         <div className="music-actions">
-          <button type="button" className="icon-action" onClick={togglePlayback} aria-label={isPlaying ? 'Pause music' : 'Play music'}>
+          <button
+            type="button"
+            className="icon-action"
+            onClick={togglePlayback}
+            aria-label={isPlaying ? 'Jeda musik' : 'Putar musik'}
+          >
             {isPlaying ? <Pause size={16} /> : <Play size={16} />}
           </button>
-          <button type="button" className="icon-action" onClick={toggleMute} aria-label={isMuted ? 'Unmute music' : 'Mute music'}>
+          <button
+            type="button"
+            className="icon-action"
+            onClick={toggleMute}
+            aria-label={isMuted ? 'Aktifkan suara' : 'Bisukan musik'}
+          >
             {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
           </button>
           <label className="volume-control">
-            <span className="sr-only">Music volume</span>
+            <span className="sr-only">Volume musik</span>
             <input
               type="range"
               min="0"
