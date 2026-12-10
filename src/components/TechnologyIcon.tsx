@@ -36,7 +36,7 @@ export default function TechnologyIcon({ skill }: { skill: Skill }) {
     return <span className="technology-text-icon" aria-hidden="true">{skill.name.slice(0, 2).toUpperCase()}</span>
   }
   return (
-    <svg viewBox="0 0 24 24" role="img" aria-label={skill.name} className="technology-svg-icon">
+    <svg viewBox="0 0 24 24" width="32" height="32" role="img" aria-label={skill.name} className="technology-svg-icon">
       <path d={icon.path} fill="currentColor" />
     </svg>
   )

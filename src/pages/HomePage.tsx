@@ -116,7 +116,7 @@ export default function HomePage() {
           <div className="orbit-stage" ref={orbitRef}>
             <ImageSlot slot="hero.main" alt="Ilustrasi monogram M. Fahri Ramadhan" eager />
             <div className="orbit-mono" aria-hidden="true">{siteContent.person.monogram}</div>
-            <svg className="orbit-ring orbit-ring-outer" viewBox="0 0 360 360" aria-hidden="true">
+            <svg className="orbit-ring orbit-ring-outer" viewBox="0 0 360 360" width="360" height="360" aria-hidden="true">
               <circle cx="180" cy="180" r="150" />
               {['SA', 'BA', 'WEB', 'GO', 'GIT', 'UX'].map((label, index) => {
                 const angle = (index * 60 - 90) * Math.PI / 180
@@ -125,7 +125,7 @@ export default function HomePage() {
                 return <g key={label} transform={`translate(${x} ${y})`}><circle r="23" /><text textAnchor="middle" dominantBaseline="central">{label}</text></g>
               })}
             </svg>
-            <svg className="orbit-ring orbit-ring-inner" viewBox="0 0 360 360" aria-hidden="true">
+            <svg className="orbit-ring orbit-ring-inner" viewBox="0 0 360 360" width="360" height="360" aria-hidden="true">
               <circle cx="180" cy="180" r="112" />
             </svg>
           </div>
