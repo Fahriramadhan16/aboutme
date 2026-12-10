@@ -262,8 +262,7 @@ export default function HomePage({ initialSection }: { initialSection?: string }
             <div className="orbit-stage" ref={orbitRef}>
               <ImageSlot slot="hero.main" alt="Monogram M. Fahri Ramadhan" eager />
               <div className="orbit-mono" aria-hidden="true">
-                <span>{siteContent.person.monogram}</span>
-                <small>{hoveredOrbitSkill || 'FR · 2026'}</small>
+                <small>{hoveredOrbitSkill || 'my language'}</small>
               </div>
 
               <svg className="orbit-ring orbit-ring-outer-svg" viewBox="0 0 520 520" width="520" height="520" aria-hidden="true">
@@ -736,12 +735,6 @@ export default function HomePage({ initialSection }: { initialSection?: string }
             </button>
             <p className="footer-copyright">{siteContent.footer}</p>
           </div>
-        </div>
-
-        <div className="footer-watermark-wrap" aria-hidden="true">
-          <span className="footer-watermark" data-parallax="-0.04" data-parallax-max="16">
-            {siteContent.person.monogram}
-          </span>
         </div>
       </footer>
 

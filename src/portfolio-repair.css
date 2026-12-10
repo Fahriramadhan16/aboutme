@@ -2038,7 +2038,7 @@ select {
 }
 
 /* ============================================================
-   8. FOOTER (3 BALANCED ZONES + SINGLE-ROW NAV + FR WATERMARK)
+   8. FOOTER (3 BALANCED ZONES + SINGLE-ROW NAV)
    ============================================================ */
 .site-footer {
   width: 100%;
@@ -2138,29 +2138,6 @@ select {
   font-size: 12.5px;
   text-align: right;
   white-space: nowrap;
-}
-
-.footer-watermark-wrap {
-  margin-top: 32px;
-  padding-top: 12px;
-  border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
-  display: flex;
-  justify-content: center;
-  overflow: visible;
-  user-select: none;
-}
-
-.footer-watermark {
-  display: block;
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-style: italic;
-  font-size: clamp(110px, 20vw, 240px);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-  color: color-mix(in srgb, var(--accent) 4%, transparent);
-  -webkit-text-stroke: 1.25px var(--border-strong);
-  opacity: 0.78;
-  padding-inline: 12px;
 }
 
 /* ============================================================

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUpRight, LogOut, Menu, Moon, Sun, X } from 'lucide-react'
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { appConfig } from '../config/app'
 import { useExperience } from '../hooks/useExperience'
 import { supabase } from '../services/supabase'
@@ -217,15 +217,6 @@ export default function SiteHeader({ isAdmin }: Props) {
       onFocus={() => setHidden(false)}
     >
       <span className="scroll-progress" data-scroll-progress aria-hidden="true" />
-      <Link
-        to="/"
-        className="brand-mark"
-        aria-label="Fahri Ramadhan, kembali ke atas beranda"
-        onClick={(event) => handleSectionClick(event, 'beranda')}
-      >
-        <span className="brand-monogram" aria-hidden="true">FR</span>
-        <span className="brand-name">Fahri Ramadhan</span>
-      </Link>
 
       <button
         ref={toggleBtnRef}
