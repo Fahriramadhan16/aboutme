@@ -11,7 +11,6 @@ type Props = { isAdmin: boolean }
 const navItems = [
   { label: 'Beranda', href: '#beranda' },
   { label: 'Keahlian', href: '#keahlian' },
-  { label: 'Proyek', href: '#proyek' },
   { label: 'Pengalaman', href: '#pengalaman' },
   { label: 'Kontak', href: '#kontak' },
 ]

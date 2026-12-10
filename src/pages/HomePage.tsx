@@ -6,7 +6,7 @@ import ImageSlot from '../components/ImageSlot'
 import SiteHeader from '../components/SiteHeader'
 import TechnologyIcon from '../components/TechnologyIcon'
 import { useAdminSession } from '../hooks/useAdminSession'
-import { siteContent, type Project } from '../config/site-content'
+import { siteContent } from '../config/site-content'
 import { initMotionEffects } from '../effects/motion'
 
 const categories = ['Semua', 'Bahasa & Web', 'Backend & Data', 'Tools & Desain'] as const
@@ -14,9 +14,7 @@ const categories = ['Semua', 'Bahasa & Web', 'Backend & Data', 'Tools & Desain']
 export default function HomePage() {
   const adminSession = useAdminSession()
   const [skillCategory, setSkillCategory] = useState<(typeof categories)[number]>('Semua')
-  const [activeProject, setActiveProject] = useState<Project | null>(null)
   const [activeTechnology, setActiveTechnology] = useState<string | null>(null)
-  const modalRef = useRef<HTMLElement>(null)
   const orbitRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => initMotionEffects(), [])
@@ -34,35 +32,6 @@ export default function HomePage() {
       document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [])
-
-  useEffect(() => {
-    if (!activeProject) return
-    const previous = document.activeElement as HTMLElement | null
-    document.body.style.overflow = 'hidden'
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setActiveProject(null)
-      if (event.key === 'Tab' && modalRef.current) {
-        const controls = Array.from(modalRef.current.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])'))
-        if (!controls.length) return
-        const first = controls[0]
-        const last = controls[controls.length - 1]
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault()
-          last.focus()
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault()
-          first.focus()
-        }
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    window.setTimeout(() => modalRef.current?.querySelector<HTMLButtonElement>('button')?.focus(), 0)
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', onKeyDown)
-      previous?.focus()
-    }
-  }, [activeProject])
 
   const filteredSkills = skillCategory === 'Semua'
     ? siteContent.skills
@@ -93,8 +62,8 @@ export default function HomePage() {
           </h1>
           <p className="hero-description">{siteContent.person.bio}</p>
           <div className="hero-actions">
-            <button type="button" className="hero-primary" onClick={() => scrollTo('proyek')}>
-              Lihat Proyek <ArrowUpRight size={16} />
+            <button type="button" className="hero-primary" onClick={() => scrollTo('keahlian')}>
+              Lihat Keahlian <ArrowUpRight size={16} />
             </button>
             {siteContent.contact.cvUrl ? (
               <a className="hero-secondary" href={siteContent.contact.cvUrl} download>Unduh CV <ArrowDown size={16} /></a>
@@ -177,59 +146,6 @@ export default function HomePage() {
               <span className="skill-name">{skill.name}</span>
               <small>{skill.note}</small>
             </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="projects-section section-block" id="proyek" aria-labelledby="projects-title" data-reveal="up">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow"><span /> SELECTED WORK</p>
-            <h2 id="projects-title">Proyek terpilih.</h2>
-          </div>
-        </div>
-        <div className="projects-list">
-          {siteContent.projects.map((project, index) => (
-            <motion.article
-              layout
-              className="project-row"
-              key={project.id}
-              onMouseEnter={() => setActiveTechnology(project.technologies.find((technology) => technology !== 'Supabase') || null)}
-              onMouseLeave={() => setActiveTechnology(null)}
-              data-reveal="up"
-            >
-              <button type="button" className="project-mockup" onClick={() => setActiveProject(project)} aria-label={`Buka detail ${project.title}`}>
-                <ImageSlot slot={project.imageSlot} alt={`Mockup abstrak untuk proyek ${project.title}`} />
-                <span className="project-mockup-label">Lihat studi kasus <ArrowUpRight size={14} /></span>
-                <span className={`mockup-browser mockup-${project.id}`} aria-hidden="true">
-                  <i /><i /><i />
-                  <b>{project.title}</b>
-                </span>
-              </button>
-              <div className="project-copy">
-                <span className="project-number">0{index + 1}</span>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <dl>
-                  <div><dt>Peran</dt><dd>{project.role}</dd></div>
-                </dl>
-                <div className="project-tech">
-                  {project.technologies.map((technology) => (
-                    <span
-                      className={activeTechnology === technology ? 'is-highlighted' : ''}
-                      key={technology}
-                      onMouseEnter={() => setActiveTechnology(technology)}
-                      onMouseLeave={() => setActiveTechnology(null)}
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-                <button type="button" className="project-detail-link" onClick={() => setActiveProject(project)}>
-                  Baca ringkasan <ArrowUpRight size={15} />
-                </button>
-              </div>
-            </motion.article>
           ))}
         </div>
       </section>
@@ -324,53 +240,21 @@ export default function HomePage() {
       <footer className="site-footer">
         <div className="footer-main">
           <a href="#beranda" className="footer-wordmark" aria-label="Beranda">{siteContent.person.monogram}</a>
-          <div>
-            <nav aria-label="Footer navigation">
-              <a href="#beranda">Beranda</a>
-              <a href="#keahlian">Keahlian</a>
-              <a href="#proyek">Proyek</a>
-              <a href="#pengalaman">Pengalaman</a>
-              <a href="#kontak">Kontak</a>
-              <a href="#/gallery">Gallery</a>
-              <a href="#/admin">Admin</a>
-            </nav>
+          <nav className="footer-navigation" aria-label="Footer navigation">
+            <a href="#beranda">Beranda</a>
+            <a href="#keahlian">Keahlian</a>
+            <a href="#pengalaman">Pengalaman</a>
+            <a href="#kontak">Kontak</a>
+            <a href="#/gallery">Gallery</a>
+            <a href="#/admin">Admin</a>
+          </nav>
+          <div className="footer-meta">
+            <p>{siteContent.footer}</p>
             <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Back to top <ArrowUpRight size={14} /></button>
           </div>
         </div>
-        <p>{siteContent.footer}</p>
       </footer>
 
-      {activeProject && (
-        <div className="project-modal-backdrop" role="presentation" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setActiveProject(null)
-        }}>
-          <motion.section
-            ref={modalRef}
-            className="project-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-modal-title"
-            initial={{ opacity: 0, y: 12, scale: .98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: .28 }}
-          >
-            <button type="button" className="project-modal-close" onClick={() => setActiveProject(null)} aria-label="Tutup detail proyek">×</button>
-            <p className="eyebrow"><span /> STUDI KASUS</p>
-            <h2 id="project-modal-title">{activeProject.title}</h2>
-            <div className="project-modal-grid">
-              {activeProject.description && <article><h3>Ringkasan</h3><p>{activeProject.description}</p></article>}
-              {activeProject.role && <article><h3>Peran</h3><p>{activeProject.role}</p></article>}
-              {activeProject.technologies.length > 0 && <article><h3>Teknologi</h3><p>{activeProject.technologies.join(', ')}</p></article>}
-            </div>
-            {(activeProject.demoUrl || activeProject.repoUrl) && (
-              <div className="project-modal-links">
-                {activeProject.demoUrl && <a href={activeProject.demoUrl} target="_blank" rel="noreferrer">Demo <ArrowUpRight size={15} /></a>}
-                {activeProject.repoUrl && <a href={activeProject.repoUrl} target="_blank" rel="noreferrer">Repository <ArrowUpRight size={15} /></a>}
-              </div>
-            )}
-          </motion.section>
-        </div>
-      )}
     </main>
   )
 }

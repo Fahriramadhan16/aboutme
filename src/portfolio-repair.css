@@ -93,14 +93,14 @@ svg.icon {
 
 .portfolio-shell .site-header {
   position: sticky;
-  top: 12px;
+  top: 10px;
   z-index: 40;
   width: 100%;
   min-height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   margin: 0;
   padding: 0 8px 0 12px;
   border: 1px solid transparent;
@@ -132,7 +132,7 @@ svg.icon {
 
 .portfolio-shell .brand-name {
   display: inline;
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
   letter-spacing: 0;
 }
@@ -142,22 +142,22 @@ svg.icon {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 8px;
 }
 
 .portfolio-shell .header-nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 2vw, 24px);
+  gap: 6px;
 }
 
 .portfolio-shell .header-nav-links a,
 .portfolio-shell .mobile-admin-link {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 42px;
   align-items: center;
   justify-content: center;
-  padding: 0 10px;
+  padding: 0 12px;
   border: 1px solid transparent;
   border-radius: 999px;
   font-size: 13px;
@@ -168,7 +168,7 @@ svg.icon {
 .portfolio-shell .header-tools {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .portfolio-shell .header-tools .music-control,
@@ -610,7 +610,7 @@ svg.icon {
 
 .portfolio-shell .footer-main {
   display: grid;
-  grid-template-columns: minmax(120px, .7fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(90px, .35fr) minmax(420px, 1fr) minmax(260px, .65fr);
   align-items: end;
   gap: 32px;
 }
@@ -624,20 +624,47 @@ svg.icon {
   white-space: nowrap;
 }
 
-.portfolio-shell .footer-main nav {
+.portfolio-shell .footer-navigation {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px 18px;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 8px;
 }
 
-.portfolio-shell .footer-main nav a,
-.portfolio-shell .footer-main button {
+.portfolio-shell .footer-navigation a,
+.portfolio-shell .footer-meta button {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  padding: 0 8px;
+  border: 0;
+  color: var(--text-soft);
+  background: transparent;
   font-size: 13px;
   white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.portfolio-shell .footer-navigation a:hover,
+.portfolio-shell .footer-meta button:hover {
+  color: var(--accent-strong);
+}
+
+.portfolio-shell .footer-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.portfolio-shell .footer-meta p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
 }
 
 .js [data-reveal] {
@@ -676,6 +703,15 @@ svg.icon {
 
   .portfolio-shell .about-portrait {
     justify-self: center;
+  }
+
+  .portfolio-shell .footer-main {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+
+  .portfolio-shell .footer-meta {
+    grid-column: 1 / -1;
+    align-items: flex-end;
   }
 }
 
@@ -818,10 +854,17 @@ svg.icon {
 
   .portfolio-shell .footer-main {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 
-  .portfolio-shell .footer-main nav {
+  .portfolio-shell .footer-navigation {
     justify-content: flex-start;
+  }
+
+  .portfolio-shell .footer-meta {
+    grid-column: 1;
+    align-items: flex-start;
+    text-align: left;
   }
 
   .portfolio-shell .footer-wordmark {
