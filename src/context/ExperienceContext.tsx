@@ -47,7 +47,7 @@ export function ExperienceProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-    if (themeColor) themeColor.content = theme === 'dark' ? '#111318' : '#f5f4f1'
+    if (themeColor) themeColor.content = theme === 'dark' ? '#07090f' : '#f4f6fb'
     try {
       window.localStorage.setItem('whisper-theme', theme)
     } catch (error) {
@@ -68,7 +68,15 @@ export function ExperienceProvider({ children }: PropsWithChildren) {
   }, [isMuted, volume])
 
   const toggleTheme = useCallback(() => {
-    setTheme((current) => current === 'dark' ? 'light' : 'dark')
+    const update = () => setTheme((current) => current === 'dark' ? 'light' : 'dark')
+    const viewDocument = document as Document & {
+      startViewTransition?: (callback: () => void) => { ready: Promise<void> }
+    }
+    if (viewDocument.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      viewDocument.startViewTransition(update)
+    } else {
+      update()
+    }
   }, [])
 
   const rememberAudioEntry = useCallback((entry: Exclude<AudioEntry, null>) => {

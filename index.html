@@ -1,12 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#111318" />
-    <meta name="description" content="WHISPER - a private space for anonymous messages." />
+    <meta name="theme-color" content="#07090f" />
+    <meta name="description" content="Portofolio M. Fahri Ramadhan — System Analyst, Business Analyst, dan pengembang aplikasi web." />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:title" content="M. Fahri Ramadhan — Portfolio" />
+    <meta property="og:description" content="System & Business Analyst serta pengembang aplikasi web." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="M. Fahri Ramadhan — Portfolio" />
+    <meta name="twitter:description" content="System & Business Analyst serta pengembang aplikasi web." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WHISPER - Anonymous Messages</title>
+    <title>M. Fahri Ramadhan — Portfolio</title>
+    <meta property="og:image" content="./assets/images/og/share.svg" />
+    <meta name="twitter:image" content="./assets/images/og/share.svg" />
     <script>
       (() => {
         try {
@@ -16,15 +28,27 @@
             : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
           document.documentElement.dataset.theme = theme
           const themeColor = document.querySelector('meta[name="theme-color"]')
-          if (themeColor) themeColor.content = theme === 'dark' ? '#111318' : '#f5f4f1'
+          if (themeColor) themeColor.content = theme === 'dark' ? '#07090f' : '#f4f6fb'
         } catch {
           document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         }
       })()
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "M. Fahri Ramadhan",
+        "jobTitle": ["System Analyst", "Business Analyst", "IT Analyst", "Information Systems Analyst"],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universitas Sriwijaya"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

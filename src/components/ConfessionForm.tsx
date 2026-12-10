@@ -5,10 +5,19 @@ import { supabase, isSupabaseConfigured } from '../services/supabase'
 import { detectDevice } from '../utils/deviceDetection'
 import { appConfig } from '../config/app'
 
+export type FeedbackCategory = 'Saran' | 'Kritik' | 'Cerita'
+const categories: FeedbackCategory[] = ['Saran', 'Kritik', 'Cerita']
+const placeholders: Record<FeedbackCategory, string> = {
+  Saran: 'Tulis saran yang ingin disampaikan...',
+  Kritik: 'Sampaikan kritik secara terbuka dan tertata...',
+  Cerita: 'Bagikan cerita atau pengalaman singkat...',
+}
+
 export default function ConfessionForm() {
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [error, setError] = useState('')
+  const [category, setCategory] = useState<FeedbackCategory>('Saran')
   const sendingRef = useRef(false)
   const cooldownRef = useRef(false)
 
@@ -45,11 +54,12 @@ export default function ConfessionForm() {
       const honeypot = (document.querySelector('[name="website"]') as HTMLInputElement)?.value
       if (honeypot) throw new Error('Unable to send message.')
       const { error: insertError } = await supabase.from('messages').insert({
-        message: trimmed,
+        message: `[${category}] ${trimmed}`,
         ...metadata,
       })
       if (insertError) throw insertError
       setMessage('')
+      setCategory('Saran')
       setStatus('success')
       cooldownRef.current = true
       window.localStorage.setItem('whisper-cooldown', String(Date.now()))
@@ -74,24 +84,54 @@ export default function ConfessionForm() {
       <form onSubmit={submit} noValidate>
         <div className="form-heading">
           <div>
-            <p className="form-kicker">A LETTER TO NO ONE</p>
+            <p className="form-kicker">SARAN • KRITIK • CERITA</p>
             <h2>Let it out.</h2>
           </div>
           <span className="form-seal"><LockKeyhole size={16} /></span>
+        </div>
+        <div className="feedback-category" role="radiogroup" aria-label="Kategori pesan">
+          {categories.map((option) => (
+            <button
+              type="button"
+              role="radio"
+              aria-checked={category === option}
+              className={category === option ? 'active' : ''}
+              key={option}
+              onKeyDown={(event) => {
+                if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+                event.preventDefault()
+                const index = categories.indexOf(option)
+                const nextIndex = event.key === 'ArrowRight'
+                  ? (index + 1) % categories.length
+                  : (index - 1 + categories.length) % categories.length
+                setCategory(categories[nextIndex])
+                const buttons = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button')
+                buttons?.[nextIndex]?.focus()
+              }}
+              onClick={() => setCategory(option)}
+            >
+              {option}
+            </button>
+          ))}
         </div>
         <div className="relative">
           <textarea
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             maxLength={appConfig.maxMessageLength}
-            placeholder="Write something you've been keeping to yourself..."
+            placeholder={placeholders[category]}
             className="message-input"
             disabled={status === 'sending'}
             aria-label="Your anonymous message"
             aria-describedby="message-count"
           />
           <input name="website" tabIndex={-1} autoComplete="off" className="honeypot" aria-hidden="true" />
-          <span id="message-count" className="character-count">{message.length} / {appConfig.maxMessageLength}</span>
+          <span
+            id="message-count"
+            className={`character-count ${message.length > 900 ? 'is-near-limit' : ''}`}
+          >
+            {message.length} / {appConfig.maxMessageLength}
+          </span>
         </div>
 
         {status === 'success' && (
@@ -108,7 +148,7 @@ export default function ConfessionForm() {
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.98 }}
           type="submit"
-          disabled={status === 'sending'}
+          disabled={status === 'sending' || !message.trim()}
           className="send-button"
         >
           {status === 'sending' ? (

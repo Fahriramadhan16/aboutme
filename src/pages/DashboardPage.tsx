@@ -24,6 +24,17 @@ import { useAdminSession } from '../hooks/useAdminSession'
 import { appConfig } from '../config/app'
 import ThemeToggle from '../components/ThemeToggle'
 
+type FeedbackCategory = 'Saran' | 'Kritik' | 'Cerita'
+
+function getMessageCategory(message: string): FeedbackCategory | 'Umum' {
+  const match = /^\[(Saran|Kritik|Cerita)\]\s*/.exec(message)
+  return match?.[1] as FeedbackCategory | undefined ?? 'Umum'
+}
+
+function getMessageText(message: string) {
+  return message.replace(/^\[(Saran|Kritik|Cerita)\]\s*/, '')
+}
+
 export default function DashboardPage() {
   const navigate = useNavigate()
   const [messages, setMessages] = useState<WhisperMessage[]>([])
@@ -33,6 +44,7 @@ export default function DashboardPage() {
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState<MessageStatus>('all')
   const [sortNewest, setSortNewest] = useState(true)
+  const [categoryFilter, setCategoryFilter] = useState<'all' | 'Saran' | 'Kritik' | 'Cerita'>('all')
   const [deleteTarget, setDeleteTarget] = useState<WhisperMessage | null>(null)
   const [selectedMessage, setSelectedMessage] = useState<WhisperMessage | null>(null)
   const sessionState = useAdminSession()
@@ -95,11 +107,12 @@ export default function DashboardPage() {
     const needle = search.trim().toLowerCase()
     return messages
       .filter((item) => status === 'all' || (status === 'read' ? item.is_read : !item.is_read))
+      .filter((item) => categoryFilter === 'all' || getMessageCategory(item.message) === categoryFilter)
       .filter((item) => !needle || item.message.toLowerCase().includes(needle))
       .sort((a, b) => sortNewest
         ? b.created_at.localeCompare(a.created_at)
         : a.created_at.localeCompare(b.created_at))
-  }, [messages, search, status, sortNewest])
+  }, [messages, search, status, sortNewest, categoryFilter])
 
   const markRead = async (item: WhisperMessage) => {
     if (!supabase) return
@@ -243,6 +256,15 @@ export default function DashboardPage() {
                 </select>
               </label>
               <label className="select-wrap">
+                <span className="sr-only">Filter category</span>
+                <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value as typeof categoryFilter)}>
+                  <option value="all">Semua kategori</option>
+                  <option value="Saran">Saran</option>
+                  <option value="Kritik">Kritik</option>
+                  <option value="Cerita">Cerita</option>
+                </select>
+              </label>
+              <label className="select-wrap">
                 <span className="sr-only">Sort messages</span>
                 <select value={sortNewest ? 'newest' : 'oldest'} onChange={(event) => setSortNewest(event.target.value === 'newest')}>
                   <option value="newest">Newest first</option>
@@ -280,10 +302,13 @@ export default function DashboardPage() {
                       <span className={`message-status ${item.is_read ? 'read' : ''}`}>
                         <span /> {item.is_read ? 'Read' : 'New message'}
                       </span>
+                      <span className={`category-badge category-${getMessageCategory(item.message).toLowerCase()}`}>
+                        {getMessageCategory(item.message)}
+                      </span>
                       <time dateTime={item.created_at}>{new Date(item.created_at).toLocaleString()}</time>
                     </div>
                     <button type="button" className="message-content-button" onClick={() => setSelectedMessage(item)} aria-label="Open message details">
-                      <p>{item.message}</p>
+                      <p>{getMessageText(item.message)}</p>
                       <span className="message-detail-link">Read message <ArrowUpRight size={14} /></span>
                     </button>
                     <div className="message-card-footer">
@@ -326,7 +351,10 @@ export default function DashboardPage() {
               <div><p className="eyebrow"><span /> PRIVATE MESSAGE</p><h2 id="message-detail-title">A note for you</h2></div>
               <button type="button" className="icon-action" onClick={() => setSelectedMessage(null)} aria-label="Close message details"><X size={17} /></button>
             </div>
-            <p className="detail-message">{selectedMessage.message}</p>
+            <span className={`category-badge category-${getMessageCategory(selectedMessage.message).toLowerCase()}`}>
+              {getMessageCategory(selectedMessage.message)}
+            </span>
+            <p className="detail-message">{getMessageText(selectedMessage.message)}</p>
             <time className="detail-time" dateTime={selectedMessage.created_at}>{new Date(selectedMessage.created_at).toLocaleString()}</time>
             <div className="detail-metadata">
               <span>{selectedMessage.device_type || 'Unknown device'}</span>
