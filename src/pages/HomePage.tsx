@@ -66,10 +66,17 @@ export default function HomePage({ initialSection }: { initialSection?: string }
     const targetId = stateTarget || initialSection
     if (!targetId) return
 
+    let cancelled = false
     const timer = window.setTimeout(() => {
-      scrollToPortfolioSection(targetId)
-    }, 60)
-    return () => window.clearTimeout(timer)
+      if (cancelled) return
+      window.requestAnimationFrame(() => {
+        if (!cancelled) scrollToPortfolioSection(targetId)
+      })
+    }, 120)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
   }, [initialSection, location.state])
 
   // Pause hero orbit when offscreen or tab is hidden
@@ -329,8 +336,8 @@ export default function HomePage({ initialSection }: { initialSection?: string }
         </button>
 
         {/* 2. KEAHLIAN */}
-        <section className="skills-section section-block" id="keahlian" aria-labelledby="skills-title" data-reveal="up">
-          <div className="section-heading">
+        <section className="skills-section section-block" id="keahlian" aria-labelledby="skills-title">
+          <div className="section-heading" data-reveal="up">
             <div>
               <p className="eyebrow"><span /> KEAHLIAN</p>
               <h2 id="skills-title">
@@ -405,8 +412,8 @@ export default function HomePage({ initialSection }: { initialSection?: string }
         </section>
 
         {/* 3. PROYEK */}
-        <section className="projects-section section-block" id="proyek" aria-labelledby="projects-title" data-reveal="up">
-          <div className="section-heading">
+        <section className="projects-section section-block" id="proyek" aria-labelledby="projects-title">
+          <div className="section-heading" data-reveal="up">
             <div>
               <p className="eyebrow"><span /> KARYA TERPILIH</p>
               <h2 id="projects-title">
@@ -497,9 +504,9 @@ export default function HomePage({ initialSection }: { initialSection?: string }
         </section>
 
         {/* 4. PENGALAMAN */}
-        <section className="experience-section section-block" id="pengalaman" aria-labelledby="experience-title" data-reveal="up">
+        <section className="experience-section section-block" id="pengalaman" aria-labelledby="experience-title">
           <div className="experience-layout">
-            <aside className="experience-aside">
+            <aside className="experience-aside" data-reveal="up">
               <p className="eyebrow"><span /> PENGALAMAN &amp; PENDIDIKAN</p>
               <h2 id="experience-title">
                 Jejak belajar dan <em>berkontribusi.</em>
@@ -562,11 +569,11 @@ export default function HomePage({ initialSection }: { initialSection?: string }
         </section>
 
         {/* 5. TENTANG */}
-        <section className="about-section section-block" id="tentang" aria-labelledby="about-title" data-reveal="up">
-          <div className="about-portrait">
+        <section className="about-section section-block" id="tentang" aria-labelledby="about-title">
+          <div className="about-portrait" data-reveal="up">
             <ImageSlot slot="about.maker" alt="Ilustrasi analisis sistem dan monogram M. Fahri Ramadhan" />
           </div>
-          <div className="about-copy">
+          <div className="about-copy" data-reveal="up">
             <p className="eyebrow"><span /> TENTANG SAYA</p>
             <h2 id="about-title">
               Membangun dengan cara yang <em>terukur dan manusiawi.</em>
@@ -588,8 +595,8 @@ export default function HomePage({ initialSection }: { initialSection?: string }
         </section>
 
         {/* 6. SARAN / KRITIK / CERITA */}
-        <section className="feedback-section section-block" id="kontak-feedback" aria-labelledby="feedback-title" data-reveal="up">
-          <div className="feedback-intro">
+        <section className="feedback-section section-block" id="kontak-feedback" aria-labelledby="feedback-title">
+          <div className="feedback-intro" data-reveal="up">
             <p className="eyebrow"><span /> {siteContent.feedback.eyebrow}</p>
             <h2 id="feedback-title">{siteContent.feedback.title}</h2>
             <p className="section-intro">{siteContent.feedback.intro}</p>
@@ -634,9 +641,9 @@ export default function HomePage({ initialSection }: { initialSection?: string }
         </section>
 
         {/* 7. KONTAK */}
-        <section className="contact-section section-block" id="kontak" aria-labelledby="contact-title" data-reveal="up">
-          <p className="eyebrow"><span /> KONTAK</p>
-          <h2 id="contact-title">
+        <section className="contact-section section-block" id="kontak" aria-labelledby="contact-title">
+          <p className="eyebrow" data-reveal="up"><span /> KONTAK</p>
+          <h2 id="contact-title" data-reveal="up">
             Mari <em>berkolaborasi.</em>
           </h2>
           {hasDirectContact ? (

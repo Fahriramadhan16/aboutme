@@ -27,7 +27,17 @@ for (const theme of themes) {
     await page.evaluate((selectedTheme) => {
       document.documentElement.dataset.theme = selectedTheme
     }, theme)
-    await page.waitForTimeout(500)
+    await page.evaluate(async () => {
+      const total = document.documentElement.scrollHeight
+      for (let y = 0; y <= total; y += 360) {
+        window.scrollTo({ top: y, behavior: 'instant' })
+        await new Promise((r) => setTimeout(r, 70))
+      }
+      window.scrollTo({ top: total, behavior: 'instant' })
+      await new Promise((r) => setTimeout(r, 120))
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    })
+    await page.waitForTimeout(650)
 
     const metrics = await page.evaluate(() => {
       const mainShell = document.querySelector('.portfolio-shell')

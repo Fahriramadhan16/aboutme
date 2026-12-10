@@ -10,11 +10,14 @@ export const SECTION_NAV_ITEMS = [
 export function scrollToPortfolioSection(id: string) {
   const target = document.getElementById(id)
   if (!target) return false
+  target.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => el.classList.add('is-visible'))
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const behavior: ScrollBehavior = reduceMotion ? 'auto' : 'smooth'
   if (id === 'beranda') {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+    window.scrollTo({ top: 0, behavior })
   } else {
-    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+    const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 88)
+    window.scrollTo({ top: targetTop, behavior })
   }
   const heading = target.querySelector<HTMLElement>('h1, h2') ?? target
   if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1')
@@ -23,5 +26,6 @@ export function scrollToPortfolioSection(id: string) {
   if (window.location.hash !== nextHash) {
     window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}${nextHash}`)
   }
+  window.dispatchEvent(new CustomEvent('portfolio:section-target', { detail: id }))
   return true
 }

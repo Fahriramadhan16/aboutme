@@ -23,6 +23,7 @@ export default function SiteHeader({ isAdmin }: Props) {
   const [lensStyle, setLensStyle] = useState({ left: 0, width: 0, opacity: 0 })
 
   const lastScroll = useRef(0)
+  const targetLockRef = useRef<{ id: string; until: number } | null>(null)
   const menuRef = useRef<HTMLElement>(null)
   const navLinksRef = useRef<HTMLDivElement>(null)
   const toggleBtnRef = useRef<HTMLButtonElement>(null)
@@ -40,7 +41,10 @@ export default function SiteHeader({ isAdmin }: Props) {
       }
       lastScroll.current = next
       if (isPortfolioRoute && next < 90) {
-        setActiveSection('beranda')
+        const lock = targetLockRef.current
+        if (!lock || Date.now() > lock.until) {
+          setActiveSection('beranda')
+        }
       }
     }
 
@@ -63,9 +67,14 @@ export default function SiteHeader({ isAdmin }: Props) {
           visibleRatios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0)
         })
         if (window.scrollY < 90) {
-          setActiveSection('beranda')
+          const lock = targetLockRef.current
+          if (!lock || Date.now() > lock.until) {
+            setActiveSection('beranda')
+          }
           return
         }
+        const lock = targetLockRef.current
+        if (lock && Date.now() < lock.until) return
         let bestId = ''
         let bestScore = 0
         sections.forEach((sec) => {
@@ -90,7 +99,18 @@ export default function SiteHeader({ isAdmin }: Props) {
     )
 
     sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    const onSectionTarget = (event: Event) => {
+      const targetId = (event as CustomEvent<string>).detail
+      if (targetId) {
+        targetLockRef.current = { id: targetId, until: Date.now() + 850 }
+        setActiveSection(targetId)
+      }
+    }
+    window.addEventListener('portfolio:section-target', onSectionTarget)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('portfolio:section-target', onSectionTarget)
+    }
   }, [isPortfolioRoute, location.pathname])
 
   // Sliding active lens indicator

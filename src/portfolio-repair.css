@@ -303,7 +303,9 @@ select {
   pointer-events: none;
 }
 
-.header-nav-links a {
+.site-header .header-nav-links a,
+.site-header .header-nav-links a:hover,
+.site-header .header-nav-links a.active {
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -311,8 +313,10 @@ select {
   justify-content: center;
   min-height: 40px;
   padding: 0 11px;
+  border: 1px solid transparent;
   border-radius: 999px;
   color: var(--text-soft);
+  background: transparent;
   text-decoration: none;
   font-size: 13px;
   font-weight: 550;
@@ -320,12 +324,12 @@ select {
   transition: color 180ms ease;
 }
 
-.header-nav-links a:hover,
-.header-nav-links a.active {
+.site-header .header-nav-links a:hover,
+.site-header .header-nav-links a.active {
   color: var(--text);
 }
 
-.header-nav-links a.active {
+.site-header .header-nav-links a.active {
   font-weight: 650;
 }
 
@@ -367,7 +371,6 @@ select {
 }
 
 .site-header .theme-toggle,
-.site-header .menu-toggle,
 .site-header .music-control > summary {
   display: grid;
   place-items: center;
@@ -382,6 +385,20 @@ select {
   cursor: pointer;
   list-style: none;
   transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.site-header .menu-toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-soft);
+  background: var(--surface);
+  cursor: pointer;
 }
 
 .site-header .music-control > summary {
@@ -1078,10 +1095,29 @@ select {
   transition: color 200ms ease, background-color 200ms ease, padding 200ms ease;
 }
 
-.technology-svg-icon {
+.project-tech .project-tech-chip > span {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+.project-tech .technology-icon-box,
+.orbit-logo-node .technology-icon-box {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.technology-icon-box .technology-svg-icon {
   display: block;
   width: 100%;
   height: 100%;
+  margin: 0;
   transform-origin: center;
 }
 
@@ -2121,9 +2157,9 @@ select {
   font-size: clamp(110px, 20vw, 240px);
   line-height: 0.92;
   letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--border-strong);
-  opacity: 0.55;
+  color: color-mix(in srgb, var(--accent) 4%, transparent);
+  -webkit-text-stroke: 1.25px var(--border-strong);
+  opacity: 0.78;
   padding-inline: 12px;
 }
 
@@ -2284,6 +2320,33 @@ select {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .skill-tabs.segmented-control {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+    border-radius: 18px;
+    overflow: visible;
+  }
+
+  .skill-tabs .segmented-thumb {
+    display: none;
+  }
+
+  .skill-tabs button {
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 13px;
+    border-radius: 14px;
+  }
+
+  .skill-tabs button.active {
+    background: var(--surface-solid);
+    box-shadow: 0 2px 8px rgba(10, 18, 40, 0.12), inset 0 0 0 1px var(--border-strong);
   }
 }
 

@@ -1,5 +1,5 @@
 export const MOTION_CONFIG = {
-  revealMargin: '0px 0px -8% 0px',
+  revealMargin: '140px 0px -4% 0px',
   lowPowerParallaxScale: 0.35,
   maxProjectParallaxPx: 26,
 } as const
@@ -40,11 +40,12 @@ export function initMotionEffects() {
   const visibleParallax = new Set<MotionElement>()
   let frame = 0
 
-  const markInitiallyVisible = () => {
+  const markVisibleUpToViewport = () => {
     const vh = window.innerHeight || 900
     revealElements.forEach((element) => {
+      if (element.classList.contains('is-visible')) return
       const rect = element.getBoundingClientRect()
-      if (rect.top < vh * 0.96) {
+      if (rect.top <= vh * 1.05) {
         element.classList.add('is-visible')
       }
     })
@@ -66,16 +67,18 @@ export function initMotionEffects() {
         }
       })
     },
-    { rootMargin: MOTION_CONFIG.revealMargin, threshold: 0.04 },
+    { rootMargin: MOTION_CONFIG.revealMargin, threshold: 0.01 },
   )
 
   revealElements.forEach((element) => observer.observe(element))
   parallaxElements.forEach((element) => observer.observe(element))
-  markInitiallyVisible()
+  markVisibleUpToViewport()
 
   const update = () => {
     frame = 0
     if (document.hidden) return
+
+    markVisibleUpToViewport()
 
     const vh = window.innerHeight || 900
     const viewportCenter = vh / 2

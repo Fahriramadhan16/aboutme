@@ -75,11 +75,8 @@ export default function ConfessionForm() {
   const activeIndex = categories.indexOf(category)
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+    <section
+      data-reveal="up"
       className="glass-card w-full"
       aria-label="Formulir pesan anonim"
       id="confession-form"
@@ -171,6 +168,6 @@ export default function ConfessionForm() {
         <ShieldCheck size={16} aria-hidden="true" />
         <span>Identitas Anda tetap rahasia. Informasi perangkat dasar hanya dipakai untuk menjaga keamanan layanan.</span>
       </div>
-    </motion.section>
+    </section>
   )
 }
