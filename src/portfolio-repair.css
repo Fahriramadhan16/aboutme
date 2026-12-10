@@ -93,14 +93,14 @@ svg.icon {
 
 .portfolio-shell .site-header {
   position: sticky;
-  top: 10px;
+  top: 12px;
   z-index: 40;
   width: 100%;
   min-height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
   margin: 0;
   padding: 0 8px 0 12px;
   border: 1px solid transparent;
@@ -132,32 +132,36 @@ svg.icon {
 
 .portfolio-shell .brand-name {
   display: inline;
-  font-size: 13px;
+  font-size: 12px;
   white-space: nowrap;
   letter-spacing: 0;
 }
 
 .portfolio-shell .header-actions {
   min-width: 0;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 12px;
 }
 
 .portfolio-shell .header-nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: clamp(12px, 2vw, 24px);
+  margin-left: auto;
 }
+
+.portfolio-shell .mobile-admin-link { display: none; }
 
 .portfolio-shell .header-nav-links a,
 .portfolio-shell .mobile-admin-link {
   display: inline-flex;
-  min-height: 42px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
-  padding: 0 12px;
+  padding: 0 10px;
   border: 1px solid transparent;
   border-radius: 999px;
   font-size: 13px;
@@ -165,10 +169,25 @@ svg.icon {
   white-space: nowrap;
 }
 
+.portfolio-shell .header-nav-links a {
+  position: relative;
+}
+
+.portfolio-shell .header-nav-links a.active::after {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 5px;
+  height: 1px;
+  border-radius: 999px;
+  background: var(--accent);
+  content: '';
+}
+
 .portfolio-shell .header-tools {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .portfolio-shell .header-tools .music-control,
@@ -610,9 +629,9 @@ svg.icon {
 
 .portfolio-shell .footer-main {
   display: grid;
-  grid-template-columns: minmax(90px, .35fr) minmax(420px, 1fr) minmax(260px, .65fr);
+  grid-template-columns: 180px minmax(0, 1fr) auto;
   align-items: end;
-  gap: 32px;
+  gap: clamp(24px, 4vw, 48px);
 }
 
 .portfolio-shell .footer-wordmark {
@@ -624,47 +643,43 @@ svg.icon {
   white-space: nowrap;
 }
 
-.portfolio-shell .footer-navigation {
+.portfolio-shell .footer-main nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  gap: 4px 8px;
+  gap: 8px 18px;
 }
 
-.portfolio-shell .footer-navigation a,
-.portfolio-shell .footer-meta button {
+.portfolio-shell .footer-main nav a {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  padding: 0 8px;
-  border: 0;
-  color: var(--text-soft);
-  background: transparent;
   font-size: 13px;
   white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
 }
 
-.portfolio-shell .footer-navigation a:hover,
-.portfolio-shell .footer-meta button:hover {
-  color: var(--accent-strong);
-}
-
-.portfolio-shell .footer-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
+.portfolio-shell .site-footer > p {
   text-align: right;
 }
 
-.portfolio-shell .footer-meta p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12.5px;
-  line-height: 1.5;
+.portfolio-shell .footer-top {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-soft);
+  background: var(--surface);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.portfolio-shell .footer-top:hover {
+  color: var(--text);
+  border-color: var(--accent);
 }
 
 .js [data-reveal] {
@@ -685,6 +700,17 @@ svg.icon {
     min-height: auto;
   }
 
+  @media (max-width: 980px) {
+    .portfolio-shell .footer-main {
+      grid-template-columns: 120px minmax(0, 1fr) auto;
+      gap: 16px;
+    }
+
+    .portfolio-shell .footer-main nav {
+      gap: 6px 10px;
+    }
+  }
+
   .portfolio-shell .orbit-hero {
     width: min(100%, 520px);
     justify-self: center;
@@ -703,15 +729,6 @@ svg.icon {
 
   .portfolio-shell .about-portrait {
     justify-self: center;
-  }
-
-  .portfolio-shell .footer-main {
-    grid-template-columns: 110px minmax(0, 1fr);
-  }
-
-  .portfolio-shell .footer-meta {
-    grid-column: 1 / -1;
-    align-items: flex-end;
   }
 }
 
@@ -854,16 +871,13 @@ svg.icon {
 
   .portfolio-shell .footer-main {
     grid-template-columns: 1fr;
-    gap: 20px;
   }
 
-  .portfolio-shell .footer-navigation {
+  .portfolio-shell .footer-main nav {
     justify-content: flex-start;
   }
 
-  .portfolio-shell .footer-meta {
-    grid-column: 1;
-    align-items: flex-start;
+  .portfolio-shell .site-footer > p {
     text-align: left;
   }
 

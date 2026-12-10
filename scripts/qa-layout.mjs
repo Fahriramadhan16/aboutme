@@ -61,9 +61,6 @@ for (const theme of themes) {
         leftElement: mainText.length ? mainText.sort((a, b) => a.left - b.left)[0] : null,
         heroGrid: getComputedStyle(document.querySelector('.portfolio-hero')).display,
         skillsGrid: getComputedStyle(document.querySelector('.skills-grid')).display,
-        projectsGrid: document.querySelector('.projects-list')
-          ? getComputedStyle(document.querySelector('.projects-list')).display
-          : 'removed',
         timelineGrid: getComputedStyle(document.querySelector('.experience-layout')).display,
         feedbackGrid: getComputedStyle(document.querySelector('.feedback-section')).display,
         footerGrid: getComputedStyle(document.querySelector('.footer-main')).display,

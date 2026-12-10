@@ -240,7 +240,7 @@ export default function HomePage() {
       <footer className="site-footer">
         <div className="footer-main">
           <a href="#beranda" className="footer-wordmark" aria-label="Beranda">{siteContent.person.monogram}</a>
-          <nav className="footer-navigation" aria-label="Footer navigation">
+          <nav aria-label="Footer navigation">
             <a href="#beranda">Beranda</a>
             <a href="#keahlian">Keahlian</a>
             <a href="#pengalaman">Pengalaman</a>
@@ -248,11 +248,12 @@ export default function HomePage() {
             <a href="#/gallery">Gallery</a>
             <a href="#/admin">Admin</a>
           </nav>
-          <div className="footer-meta">
-            <p>{siteContent.footer}</p>
-            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Back to top <ArrowUpRight size={14} /></button>
-          </div>
+          <button className="footer-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <ArrowUpRight size={14} />
+            <span>Back to top</span>
+          </button>
         </div>
+        <p>{siteContent.footer}</p>
       </footer>
 
     </main>
